@@ -203,7 +203,7 @@ const ContactPage = () => {
       <div>
         <h4 className="font-heading text-foreground mb-1">Email Us</h4>
         <a
-          href="https://mail.google.com/mail/?view=cm&to=sathiyaseelan1603@gmail.com&su=Enquiry"
+          href="https://mail.google.com/mail/?view=cm&to=raahulsatelier27@gmail.com&su=Enquiry%20from%20website&body=Hi%20Raahul's%20Atelier%2C%0A%0AI%20would%20like%20to%20inquire%20about%20your%20services.%0A%0AName%3A%0AEmail%3A%0APhone%3A%0AMessage%3A"
 target="_blank"
 rel="noopener noreferrer"
           className="text-muted-foreground font-body text-sm hover:text-primary transition-colors"
