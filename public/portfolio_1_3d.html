@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Villa 01 — 360° View</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@200;300;400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#050e1c;overflow:hidden;font-family:'Montserrat',sans-serif;user-select:none}
+canvas{display:block;cursor:grab}
+canvas:active{cursor:grabbing}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:20}
+.bk{position:absolute;width:30px;height:30px;border-color:rgba(201,168,76,.32);border-style:solid}
+.tl{top:18px;left:18px;border-width:1px 0 0 1px}.tr{top:18px;right:18px;border-width:1px 1px 0 0}
+.bl{bottom:18px;left:18px;border-width:0 0 1px 1px}.br{bottom:18px;right:18px;border-width:0 1px 1px 0}
+#top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 46px}
+.brand-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:300;color:rgba(232,213,163,.88);letter-spacing:4px}
+.brand-sub{font-size:7px;letter-spacing:4px;color:rgba(201,168,76,.38);margin-top:3px;text-transform:uppercase}
+.deg-wrap{text-align:right}
+.deg-lbl{font-size:7px;letter-spacing:3px;color:rgba(201,168,76,.38);text-transform:uppercase}
+.deg-val{font-size:28px;font-weight:200;color:rgba(201,168,76,.82);letter-spacing:2px;font-variant-numeric:tabular-nums}
+#ctrl{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;pointer-events:all}
+.cb{padding:7px 16px;border:1px solid rgba(201,168,76,.2);background:rgba(3,6,14,.72);color:rgba(201,168,76,.58);font-family:'Montserrat',sans-serif;font-size:7px;font-weight:300;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .22s;backdrop-filter:blur(5px)}
+.cb:hover{background:rgba(201,168,76,.07);border-color:rgba(201,168,76,.42);color:rgba(232,213,163,.9)}
+.cb.on{background:rgba(201,168,76,.09);border-color:rgba(201,168,76,.5);color:rgba(232,213,163,1)}
+.dvr{width:1px;height:20px;background:rgba(201,168,76,.1)}
+#spec{position:absolute;right:34px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.sr{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.sl{font-size:7px;letter-spacing:3px;color:rgba(201,168,76,.26);text-transform:uppercase}
+.sv{font-size:13px;font-weight:200;color:rgba(232,213,163,.62)}
+#hint{position:absolute;left:34px;bottom:72px;display:flex;flex-direction:column;align-items:center;gap:7px;transition:opacity 1.2s}
+#hint.gone{opacity:0}
+.hm{width:22px;height:30px;border:1px solid rgba(201,168,76,.28);border-radius:11px;position:relative;overflow:hidden}
+.hd{width:3px;height:5px;border-radius:2px;background:rgba(201,168,76,.48);position:absolute;left:50%;top:4px;transform:translateX(-50%);animation:hb 2s ease-in-out infinite}
+@keyframes hb{0%,100%{top:4px}50%{top:10px}}
+.ht{font-size:6px;letter-spacing:3px;color:rgba(201,168,76,.28);text-transform:uppercase}
+#load{position:fixed;inset:0;background:#020508;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;transition:opacity .85s}
+#load.out{opacity:0;pointer-events:none}
+.lt{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:rgba(232,213,163,.7);letter-spacing:8px;margin-bottom:26px}
+.lb{width:170px;height:1px;background:rgba(201,168,76,.1)}
+.lf{height:1px;background:rgba(201,168,76,.62);width:0;transition:width .06s}
+.lp{margin-top:9px;font-size:8px;letter-spacing:4px;color:rgba(201,168,76,.32)}
+</style>
+</head>
+<body>
+<div id="load">
+  <div class="lt">PORTFOLIO VILLA 01</div>
+  <div class="lb"><div class="lf" id="lf"></div></div>
+  <div class="lp" id="lp">RENDERING STRUCTURE</div>
+</div>
+<div id="hud">
+  <div class="bk tl"></div><div class="bk tr"></div><div class="bk bl"></div><div class="bk br"></div>
+  <div id="top">
+    <div><div class="brand-name">PORTFOLIO VILLA 01</div><div class="brand-sub">Front-Glass Architectural Visualisation</div></div>
+    <div class="deg-wrap"><div class="deg-lbl">Azimuth</div><div class="deg-val" id="dv">000°</div></div>
+  </div>
+  <div id="spec">
+    <div class="sr"><span class="sl">Structure</span><span class="sv">Solid Core / Glass Front</span></div>
+    <div class="sr"><span class="sl">Material</span><span class="sv">Polished Concrete</span></div>
+    <div class="sr"><span class="sl">Lighting</span><span class="sv">Interior Amber LED</span></div>
+    <div class="sr"><span class="sl">Area</span><span class="sv">4,200 sq.ft</span></div>
+  </div>
+  <div id="ctrl">
+    <button class="cb on" id="btnA" onclick="toggleAuto()">Auto Rotate</button>
+    <div class="dvr"></div>
+    <button class="cb" onclick="goV('front')">Front Elevation</button>
+    <button class="cb" onclick="goV('rear')">Rear Wall</button>
+    <button class="cb" onclick="goV('aerial')">Aerial</button>
+    <button class="cb" onclick="goV('left')">Left Facade</button>
+    <button class="cb" onclick="goV('right')">Atrium Facade</button>
+    <div class="dvr"></div>
+    <button class="cb" onclick="toggleDay()">Day / Night</button>
+  </div>
+  <div id="hint"><div class="hm"><div class="hd"></div></div><div class="ht">Drag to Orbit · Scroll to zoom</div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ══════════════════════════════════════════════
+//  SCENE SETUP
+// ══════════════════════════════════════════════
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x040812);
+
+const camera = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.insertBefore(renderer.domElement, document.getElementById('load'));
+
+// ══════════════════════════════════════════════
+//  MATERIALS
+// ══════════════════════════════════════════════
+const MAT = {
+    white:  new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.15}),
+    dark:   new THREE.MeshStandardMaterial({color: 0x1a1a1a, roughness: 0.7}),
+    glass:  new THREE.MeshPhysicalMaterial({color: 0xffffff, metalness: 0.2, roughness: 0.05, transmission: 0.95, transparent: true, opacity: 0.25}),
+    inner:  new THREE.MeshStandardMaterial({color: 0x111111, roughness: 0.9}), // Interior walls
+    pool:   new THREE.MeshStandardMaterial({color: 0x00ffff, emissive: 0x004455, emissiveIntensity: 1.5, transparent: true, opacity: 0.7}),
+    lawn:   new THREE.MeshStandardMaterial({color: 0x081005, roughness: 1}),
+    led:    new THREE.MeshStandardMaterial({color: 0xfff0d0, emissive: 0xffaa40, emissiveIntensity: 6})
+};
+
+// ══════════════════════════════════════════════
+//  ARCHITECTURAL BUILDER (Front Glass Only)
+// ══════════════════════════════════════════════
+const villa = new THREE.Group();
+scene.add(villa);
+
+function bBox(w, h, d, mat, pos, cast=true) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(...pos);
+    m.castShadow = cast; m.receiveShadow = true;
+    villa.add(m);
+    return m;
+}
+
+/** * Create a room with solid sides/back and glass front
+ */
+function addVillaRoom(w, h, d, x, y, z, isAtrium = false) {
+    const group = new THREE.Group();
+    
+    // 1. Solid Shell (Back and Sides)
+    const thick = 0.3;
+    // Back wall
+    const back = new THREE.Mesh(new THREE.BoxGeometry(w, h, thick), MAT.inner);
+    back.position.z = -d/2 + thick/2;
+    group.add(back);
+    // Left wall
+    const left = new THREE.Mesh(new THREE.BoxGeometry(thick, h, d), MAT.inner);
+    left.position.x = -w/2 + thick/2;
+    group.add(left);
+    // Right wall
+    const right = new THREE.Mesh(new THREE.BoxGeometry(thick, h, d), MAT.inner);
+    right.position.x = w/2 - thick/2;
+    group.add(right);
+    // Ceiling/Floor interior
+    const floor = new THREE.Mesh(new THREE.BoxGeometry(w, 0.1, d), MAT.inner);
+    floor.position.y = -h/2 + 0.05;
+    group.add(floor);
+
+    // 2. Front Glass Panel (Recessed)
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(w - (thick*2), h), MAT.glass);
+    glass.position.z = d/2 - 0.01;
+    group.add(glass);
+
+    // 3. Interior Glow
+    const pl = new THREE.PointLight(0xff9944, isAtrium ? 4 : 2, 12);
+    pl.position.set(0, 0, 0);
+    group.add(pl);
+
+    group.position.set(x, y, z);
+    villa.add(group);
+}
+
+// Construction logic matching Portfolio-1
+// Landscape
+const gnd = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), MAT.lawn);
+gnd.rotation.x = -Math.PI/2; gnd.receiveShadow = true; scene.add(gnd);
+bBox(20, 0.2, 15, MAT.pool, [10, 0.1, 16]); // Courtyard Pool
+
+// LEFT WING (Double Stack)
+bBox(14, 0.5, 10, MAT.white, [0, 0.25, 0]);      // GF Platform
+addVillaRoom(13.6, 3.8, 9.6, 0, 2.2, 0);         // Ground Floor
+bBox(16, 0.4, 11, MAT.white, [0, 4.2, 0.5]);     // Cantilever Mid Slab
+addVillaRoom(13.6, 3.8, 9.6, 0, 6.2, 0);         // Upper Floor
+bBox(17, 1.2, 12, MAT.dark, [0, 8.5, 0.5]);      // Main Roof (Dark Fascia)
+
+// RIGHT WING (Tall L-Shape)
+bBox(12, 0.5, 16, MAT.white, [12, 0.25, 3]);     // Side Wing Platform
+addVillaRoom(11.6, 7.8, 15.6, 12, 4.2, 3, true); // Tall Atrium
+bBox(13, 1.2, 17, MAT.dark, [12, 8.5, 3]);      // Side Wing Roof
+
+// Facade LED (The signature warm strip)
+bBox(16, 0.1, 0.1, MAT.led, [0, 4.0, 5.4], false);
+
+// ══════════════════════════════════════════════
+//  ENVIRONMENT
+// ══════════════════════════════════════════════
+const moon = new THREE.DirectionalLight(0xaabbff, 0.5);
+moon.position.set(-50, 80, 20);
+moon.castShadow = true;
+scene.add(moon);
+scene.add(new THREE.AmbientLight(0x08101a, 0.8));
+
+// Stars
+const starGeo = new THREE.BufferGeometry();
+const starPos = new Float32Array(2000 * 3);
+for(let i=0; i<6000; i++) starPos[i] = (Math.random()-0.5)*800;
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({color: 0xffffff, size: 0.5})));
+
+// ══════════════════════════════════════════════
+//  INTERACTION & ANIMATION
+// ══════════════════════════════════════════════
+let theta=145, phi=12, radius=55, autoSpin=true, isDay=false;
+const lookAt = new THREE.Vector3(5, 4, 3);
+
+function applyCamera(){
+    const t = THREE.MathUtils.degToRad(theta);
+    const p = THREE.MathUtils.degToRad(phi);
+    camera.position.set(
+        lookAt.x + radius * Math.cos(p) * Math.sin(t),
+        lookAt.y + radius * Math.sin(p),
+        lookAt.z + radius * Math.cos(p) * Math.cos(t)
+    );
+    camera.lookAt(lookAt);
+    document.getElementById('dv').textContent = String(((Math.round(theta)%360)+360)%360).padStart(3,'0')+'°';
+}
+
+let drag=false, lx=0, ly=0;
+renderer.domElement.addEventListener('mousedown',e=>{drag=true;lx=e.clientX;ly=e.clientY;autoSpin=false;document.getElementById('btnA').classList.remove('on');document.getElementById('hint').classList.add('gone');});
+window.addEventListener('mouseup',()=>drag=false);
+window.addEventListener('mousemove',e=>{
+    if(!drag)return;
+    theta-=(e.clientX-lx)*0.3; phi=Math.max(2,Math.min(80,phi+(e.clientY-ly)*0.2));
+    lx=e.clientX; ly=e.clientY; applyCamera();
+});
+renderer.domElement.addEventListener('wheel',e=>{ radius=Math.max(20,Math.min(150,radius+e.deltaY*0.05)); applyCamera(); },{passive:true});
+
+const VIEWS = {front:{t:180,p:5,r:50},rear:{t:0,p:15,r:55},aerial:{t:145,p:60,r:75},left:{t:270,p:10,r:55},right:{t:90,p:10,r:55}};
+function goV(n){
+    const v=VIEWS[n]; if(!v)return; autoSpin=false;
+    document.getElementById('btnA').classList.remove('on');
+    let pg=0, t0=theta, p0=phi, r0=radius;
+    const anim=()=>{ pg+=0.04; if(pg>1){theta=v.t;phi=v.p;radius=v.r;applyCamera();return;}
+        const e = 1-Math.pow(1-pg,3); theta=t0+(v.t-t0)*e; phi=p0+(v.p-p0)*e; radius=r0+(v.r-r0)*e;
+        applyCamera(); requestAnimationFrame(anim); };
+    anim();
+}
+
+function toggleAuto(){autoSpin=!autoSpin; document.getElementById('btnA').classList.toggle('on',autoSpin);}
+function toggleDay(){
+    isDay=!isDay;
+    if(isDay){
+        scene.background.set(0x4a7a9a); moon.intensity=2.2;
+        renderer.toneMappingExposure=1.7;
+        scene.children.filter(c=>c.isAmbientLight).forEach(l=>l.intensity=2.5);
+    }else{
+        scene.background.set(0x040812); moon.intensity=0.5;
+        renderer.toneMappingExposure=1.1;
+        scene.children.filter(c=>c.isAmbientLight).forEach(l=>l.intensity=0.8);
+    }
+}
+
+function animate(){
+    requestAnimationFrame(animate);
+    if(autoSpin){theta+=0.12; applyCamera();}
+    renderer.render(scene, camera);
+}
+
+// Loader
+let pct=0;
+const tick=setInterval(()=>{
+    pct+=Math.random()*15+5;
+    if(pct>=100){pct=100; clearInterval(tick);
+        setTimeout(()=>{document.getElementById('load').classList.add('out');
+            setTimeout(()=>document.getElementById('load').remove(),900);
+            animate();
+        },400);
+    }
+    document.getElementById('lf').style.width=pct+'%';
+},80);
+
+applyCamera();
+window.addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight);});
+</script>
+</body>
+</html>

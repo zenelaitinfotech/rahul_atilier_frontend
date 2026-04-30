@@ -1,0 +1,39 @@
+admin email=tamizh@gmail.com
+admin password = tamizh@123
+
+
+Postgresql credentials
+host=dpg-d7oucj4m0tmc73dd8i40-a
+port=5432
+username=atelier_xemc_user
+password=SuDXAdRaR3Ehvdmyh9lu5Y2Cy0iZAC8x
+databasename=atelier_xemc
+
+external url=postgresql://atelier_xemc_user:SuDXAdRaR3Ehvdmyh9lu5Y2Cy0iZAC8x@dpg-d7oucj4m0tmc73dd8i40-a.singapore-postgres.render.com/atelier_xemc
+internal url=postgresql://atelier_xemc_user:SuDXAdRaR3Ehvdmyh9lu5Y2Cy0iZAC8x@dpg-d7oucj4m0tmc73dd8i40-a/atelier_xemc
+
+
+
+postgresql://atelier_xemc_user:SuDXAdRaR3Ehvdmyh9lu5Y2Cy0iZAC8x@dpg-d7oucj4m0tmc73dd8i40-a.singapore-postgres.render.com/atelier_xemc
+
+
+postgresql://atelier_xemc_user:SuDXAdRaR3Ehvdmyh9lu5Y2Cy0iZAC8x@dpg-d7oucj4m0tmc73dd8i40-a/atelier_xemc
+
+
+atelier_xemc_user
+
+
+SuDXAdRaR3Ehvdmyh9lu5Y2Cy0iZAC8x
+
+
+atelier_xemc
+
+
+5432
+
+
+dpg-d7oucj4m0tmc73dd8i40-a
+
+
+
+https://rahulatilier-backend.onrender.com
