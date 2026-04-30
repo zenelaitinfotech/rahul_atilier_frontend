@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
  
-const API_BASE = "http://localhost:8081/api";
+const API_BASE = "https://rahulatilier-backend.onrender.com/api";
  
 const ContactPage = () => {
   const [formData, setFormData] = useState({
