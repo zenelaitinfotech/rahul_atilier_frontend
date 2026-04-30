@@ -139,7 +139,7 @@ const Navbar = () => {
                   <Link
                     key={link.label}
                     to={link.to}
-                    className={`font-body text-sm tracking-wider transition-colors ${
+                    className={`font-body text-lg tracking-wider transition-colors ${
                       location.pathname === link.to ? "text-primary" : "text-foreground/70 hover:text-primary"
                     }`}
                   >
